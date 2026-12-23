@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生成式 AI 輔助遠距護病對話轉換為結構化護理紀錄</title>
+  <link rel="stylesheet" href="nursing.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="kicker">智慧醫療教學展示</p>
+      <h1>遠距護病對話 → 結構化護理紀錄</h1>
+      <p class="lead">先取得病患授權，再播出對話並寫入逐字稿。AI 整理後，由護理師-米飛兔擔任決策層修訂紀錄並用印確認。</p>
+    </header>
+
+    <section class="board" aria-label="護病對話與護理紀錄展示">
+      <article class="panel chat-panel">
+        <div class="panel-head chat-head">
+          <span class="head-icon" aria-hidden="true">💬</span>
+          <h2>原始護病對話（逐字稿節錄）</h2>
+        </div>
+        <div id="chatBody" class="chat-body" aria-live="polite">
+          <p class="empty-hint" id="emptyHint">按下「播放對話」，護理師會先說明紀錄用途並徵求授權。</p>
+        </div>
+      </article>
+
+      <aside class="center-rail">
+        <div class="controls">
+          <button id="playBtn" class="btn primary" type="button">播放對話</button>
+          <button id="pauseBtn" class="btn" type="button" disabled>暫停</button>
+          <button id="replayBtn" class="btn" type="button" disabled>重播</button>
+        </div>
+        <p id="voiceHint" class="voice-hint" hidden>目前裝置無法播放語音</p>
+        <div class="ai-core" id="aiCore">
+          <div class="brain" aria-hidden="true">🧠</div>
+          <p id="aiStatus">生成式 AI<br>自動整理</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+      </aside>
+
+      <article class="panel record-panel" id="recordPanel">
+        <div class="panel-head record-head">
+          <span class="head-icon" aria-hidden="true">📋</span>
+          <h2>AI 生成護理紀錄（節錄）</h2>
+        </div>
+        <div class="record-body">
+          <p class="wait-hint" id="waitHint">等待對話結束後整理護理紀錄。</p>
+
+          <div id="reviewBar" class="review-bar" hidden>
+            <b>決策層：護理師-米飛兔</b>
+            <span>可直接修改右側紀錄，確認後用印。</span>
+            <button id="stampBtn" class="btn stamp-btn" type="button">確認修訂並用印</button>
+          </div>
+
+          <section class="record-card vitals" id="recordVitals" hidden>
+            <h3><span aria-hidden="true">❤️</span> 生命徵象</h3>
+            <div class="vital-row">
+              <div class="who patient-who">奶奶</div>
+              <div>
+                <p class="edit-line" data-field="grandmaBp">BP 144/58 mmHg　HR 77 bpm</p>
+                <p class="edit-line" data-field="grandmaBt">BT 36.2 → 36.5 °C</p>
+              </div>
+            </div>
+            <div class="vital-row">
+              <div class="who nurse-who">爺爺</div>
+              <div>
+                <p class="edit-line" data-field="grandpaBp">BP 133/72 mmHg　HR 84 bpm</p>
+                <p class="edit-line" data-field="grandpaNote">目前無不適主訴</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="record-card flow" id="recordFlow" hidden>
+            <h3><span aria-hidden="true">💉</span> 醫療相關作業流程</h3>
+            <ul>
+              <li class="edit-line" data-field="flow1">已完成疫苗接種，無不良反應</li>
+              <li class="edit-line" data-field="flow2">建議持續追蹤後續疫苗時程</li>
+            </ul>
+          </section>
+
+          <section class="record-card care" id="recordCare" hidden>
+            <h3><span aria-hidden="true">📝</span> 照護重點建議</h3>
+            <ul>
+              <li class="edit-line" data-field="care1">持續監測血壓、心跳與體溫變化</li>
+              <li class="edit-line" data-field="care2">留意如出現不適症狀，建議盡速就醫</li>
+              <li class="edit-line" data-field="care3">維持規律用藥與居家照護措施</li>
+            </ul>
+          </section>
+
+          <div id="nurseStamp" class="nurse-stamp" hidden aria-label="護理師米飛兔確認印章">
+            <span>米飛兔</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="caption">
+      <p class="caption-title">圖、生成式 AI 輔助遠距護病對話轉換為結構化護理紀錄之實例</p>
+      <p class="caption-note">（本圖呈現研究模型實際生成之護理紀錄，內容經節錄及去識別化處理。本頁為教學展示，非正式病歷。）</p>
+    </footer>
+  </main>
+  <script src="nursing.js"></script>
+</body>
+</html>
